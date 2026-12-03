@@ -418,7 +418,7 @@ function initializeApp() {
       const stages = [
         ["Extracting Document Text...", "Reading and parsing text faithfully with Zero Hallucination."],
         ["Analyzing Structure & Chapters...", "Detecting sections, terminology, and structural hierarchies."],
-        ["Calling NVIDIA NIM AI Model...", "Synthesizing strictly grounded summaries via NVIDIA Llama 3.2 NIM."],
+        ["Calling NVIDIA NIM AI Model...", "Synthesizing strictly grounded summaries via NVIDIA Nemotron 3.5 NIM."],
         ["Finalizing Study Notes...", "Formatting detailed takeaways, concepts, and review questions."]
       ];
       let stageIdx = 0;

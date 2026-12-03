@@ -2,12 +2,12 @@
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%20%7C%203.11-blue.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com/)
-[![NVIDIA NIM](https://img.shields.io/badge/NVIDIA%20NIM-meta%2Fllama--3.2--11b--vision--instruct-76B900.svg)](https://build.nvidia.com)
+[![NVIDIA NIM](https://img.shields.io/badge/NVIDIA%20NIM-nvidia%2Fnemotron--3.5--lightning--30b--a3b-76B900.svg)](https://build.nvidia.com)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg)](https://www.docker.com/)
 [![Tests Passing](https://img.shields.io/badge/tests-97%2F97%20passing-brightgreen.svg)]()
 [![License](https://img.shields.io/badge/license-MIT-green.svg)]()
 
-**Note Maker** is a production-grade, enterprise-ready document intelligence platform built with **FastAPI** and **NVIDIA NIM API** (`meta/llama-3.2-11b-vision-instruct`). It transforms complex **PDF** and **DOCX** textbooks, research papers, and technical manuals into structured, strictly faithful study notes with zero hallucinations, chapter-aware filtering, adaptive semantic chunking, and high-fidelity vector PDF export.
+**Note Maker** is a production-grade, enterprise-ready document intelligence platform built with **FastAPI** and **NVIDIA NIM API** (`nvidia/nemotron-3.5-lightning-30b-a3b`). It transforms complex **PDF** and **DOCX** textbooks, research papers, and technical manuals into structured, strictly faithful study notes with zero hallucinations, chapter-aware filtering, adaptive semantic chunking, and high-fidelity vector PDF export.
 
 ---
 
@@ -63,7 +63,7 @@
                               ▼
   ┌────────────────────────────────────────────────────────┐
   │         NVIDIA NIM Inference (Concurrent & Bounded)    │
-  │  - Model: meta/llama-3.2-11b-vision-instruct           │
+  │  - Model: nvidia/nemotron-3.5-lightning-30b-a3b        │
   │  - HTTP/2 keep-alive pool & exponential backoff retry  │
   │  - Bounded concurrency via asyncio.Semaphore           │
   │  - Strict source-only anti-hallucination prompts       │
@@ -148,7 +148,7 @@ Edit `.env`:
 ```ini
 # NVIDIA NIM Inference Configuration
 NVIDIA_API_KEY=nvapi-your_real_key_here
-NVIDIA_MODEL=meta/llama-3.2-11b-vision-instruct
+NVIDIA_MODEL=nvidia/nemotron-3.5-lightning-30b-a3b
 NVIDIA_BASE_URL=https://integrate.api.nvidia.com/v1
 NVIDIA_TEMPERATURE=0.3
 NVIDIA_MAX_TOKENS=4096
@@ -263,7 +263,7 @@ curl -X POST "http://127.0.0.1:8052/api/v1/notes/summarize" \
     "chunks_processed": 1,
     "source_word_count": 3200,
     "summary_word_count": 480,
-    "model_used": "meta/llama-3.2-11b-vision-instruct",
+    "model_used": "nvidia/nemotron-3.5-lightning-30b-a3b",
     "extraction_method": "PyMuPDF",
     "total_chapters_detected": 10
   }
@@ -336,7 +336,7 @@ Returns system health, active model, and URL prefix.
   "status": "healthy",
   "project": "Note Maker - AI Document Summarizer",
   "environment": "production",
-  "model": "meta/llama-3.2-11b-vision-instruct",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
   "url_prefix": "/note-marker"
 }
 ```
