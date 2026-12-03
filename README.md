@@ -1,6 +1,6 @@
 # Note Maker - Production AI Document Summarizer Backend
 
-A production-ready FastAPI backend designed to process **PDF** and **DOCX** documents and generate strictly faithful, structured study notes using **NVIDIA NIM API (`meta/llama-3.2-11b-vision-instruct`)**.
+A production-ready FastAPI backend designed to process **PDF** and **DOCX** documents and generate strictly faithful, structured study notes using **NVIDIA NIM API (`nvidia/nemotron-3.5-lightning-30b-a3b`)**.
 
 ---
 
@@ -30,7 +30,7 @@ Extract only those chapters     Full document text
        If large → split into chunks
                    ↓
           NVIDIA NIM API Execution:
-     Model: meta/llama-3.2-11b-vision-instruct
+     Model: nvidia/nemotron-3.5-lightning-30b-a3b
                    ↓
       Source-only structured notes
                    ↓
@@ -100,7 +100,7 @@ A `.env` file is already created in the workspace. You can configure or customiz
 ```ini
 # NVIDIA API Configuration
 NVIDIA_API_KEY=your_nvidia_api_key_here
-NVIDIA_MODEL=deepseek-ai/deepseek-v3
+NVIDIA_MODEL=nvidia/nemotron-3.5-lightning-30b-a3b
 NVIDIA_BASE_URL=https://integrate.api.nvidia.com/v1
 NVIDIA_TEMPERATURE=0.1
 NVIDIA_MAX_TOKENS=4096
@@ -127,7 +127,7 @@ UPLOAD_BUFFER_BYTES=1048576
 | Variable | Default Value | Description |
 | :--- | :--- | :--- |
 | `NVIDIA_API_KEY` | *(Required)* | NVIDIA API authentication key for inference. |
-| `NVIDIA_MODEL` | `meta/llama-3.2-11b-vision-instruct` | High-performance model hosted on NVIDIA NIM. |
+| `NVIDIA_MODEL` | `nvidia/nemotron-3.5-lightning-30b-a3b` | High-performance model hosted on NVIDIA NIM. |
 | `NVIDIA_BASE_URL` | `https://integrate.api.nvidia.com/v1` | Base URL for the NVIDIA API endpoint. |
 | `NVIDIA_TEMPERATURE` | `0.1` | Low temperature ensures factual faithfulness and prevents hallucination. |
 | `NVIDIA_MAX_TOKENS` | `4096` | Maximum token length for the summary response. |
@@ -204,6 +204,7 @@ docker rm notemaker-ai
 ---
 
 ## 🌐 Endpoints & API Documentation
+
 
 Once the server is running, visit:
 - **Interactive Swagger Documentation**: [http://127.0.0.1:8052/docs](http://127.0.0.1:8052/docs)

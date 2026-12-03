@@ -106,6 +106,11 @@ class NvidiaService:
             "stream": stream
         }
 
+        # Nemotron reasoning models spend max_tokens on reasoning_content unless disabled,
+        # which can exhaust chunk budgets and yield an empty message.content.
+        if "nemotron" in active_model.lower():
+            payload["chat_template_kwargs"] = {"enable_thinking": False}
+
         client = self._get_client()
         max_attempts = max(1, settings.nvidia_max_retries + 1)
         delay = settings.nvidia_retry_delay_seconds

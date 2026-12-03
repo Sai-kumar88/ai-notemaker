@@ -116,3 +116,31 @@ async def test_nvidia_service_retry_and_recover():
         )
         assert result == "Recovered response"
         assert mock_client.post.call_count == 2
+
+
+@pytest.mark.asyncio
+async def test_nvidia_service_disables_thinking_for_nemotron():
+    """Verify Nemotron requests disable thinking tokens so max_tokens is not exhausted."""
+    service = NvidiaService(
+        api_key="nvapi-test-key",
+        default_model="nvidia/nemotron-3.5-lightning-30b-a3b"
+    )
+    mock_response = MagicMock()
+    mock_response.status_code = 200
+    mock_response.json.return_value = {
+        "choices": [{"message": {"content": "Nemotron summary."}}]
+    }
+
+    mock_client = AsyncMock()
+    mock_client.post.return_value = mock_response
+    service._client = mock_client
+
+    result = await service.generate_chat_completion(
+        system_prompt="system",
+        user_prompt="user"
+    )
+
+    assert result == "Nemotron summary."
+    sent_payload = mock_client.post.call_args.kwargs["json"]
+    assert sent_payload["chat_template_kwargs"] == {"enable_thinking": False}
+    await service.close()
